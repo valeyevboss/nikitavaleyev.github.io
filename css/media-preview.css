@@ -1,0 +1,162 @@
+/* Интерактивность превью в карточках */
+.script-icon-box,
+.media-trigger {
+    cursor: zoom-in;
+}
+
+.script-icon-box {
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.script-icon-box:hover {
+    transform: scale(1.07);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.media-card-preview {
+    width: 150px;
+    height: 190px;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    background: #101217;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.achievement-multi-previews {
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.media-card-preview--compact {
+    width: 140px;
+    height: 170px;
+}
+
+.media-card-preview:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.media-card-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+/* Модальное окно (Лайтбокс) */
+.logo-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(8, 9, 12, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.logo-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.logo-modal-content {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    transform: scale(0.92);
+    transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.logo-modal.is-open .logo-modal-content {
+    transform: scale(1);
+}
+
+.logo-modal-img {
+    width: 240px;
+    height: 240px;
+    max-width: 75vw;
+    max-height: 75vw;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+    display: block;
+}
+
+/* Режим просмотра больших изображений / сертификатов */
+.logo-modal.is-media-large .logo-modal-content {
+    max-width: 720px;
+    width: 92vw;
+}
+
+.logo-modal.is-media-large .logo-modal-img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+}
+
+.logo-modal-caption {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    text-align: center;
+}
+
+/* Крестик в правом верхнем углу */
+.logo-modal-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #232732;
+    color: var(--text-main);
+    font-size: 1.35rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.logo-modal-close:hover {
+    background: #ff4757;
+    border-color: #ff4757;
+    color: #fff;
+    transform: scale(1.08);
+}
+
+@media (max-width: 640px) {
+    .achievement-multi-previews {
+        width: 100%;
+    }
+
+    .media-card-preview--compact {
+        flex: 1 1 0;
+        width: auto;
+        height: 150px;
+    }
+}
